@@ -1,18 +1,30 @@
 import { NextResponse } from "next/server";
 import { COINGECKO_IDS } from "@/lib/config";
 
+const ids = `${COINGECKO_IDS.sol},${COINGECKO_IDS.btc}`;
+const URL_ = `https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd`;
+
+async function fetchPrices(key?: string) {
+  return fetch(URL_, {
+    headers: key ? { "x-cg-demo-api-key": key } : {},
+    next: { revalidate: 30 },
+  });
+}
+
 // Server-side proxy so the CoinGecko key never reaches the browser.
 export async function GET() {
-  const ids = `${COINGECKO_IDS.sol},${COINGECKO_IDS.btc}`;
-  const url = `https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd`;
-  const key = process.env.COINGECKO_API_KEY;
+  const key = (process.env.COINGECKO_API_KEY ?? "").trim().replace(/^["']|["']$/g, "");
 
   try {
-    const res = await fetch(url, {
-      headers: key ? { "x-cg-demo-api-key": key } : {},
-      next: { revalidate: 30 },
-    });
-    if (!res.ok) throw new Error(`CoinGecko responded ${res.status}`);
+    let res = await fetchPrices(key || undefined);
+    // A rejected key should not break the app: retry without it.
+    if (!res.ok && key) res = await fetchPrices();
+
+    if (!res.ok) {
+      const body = await res.text();
+      throw new Error(`CoinGecko responded ${res.status}: ${body.slice(0, 160)}`);
+    }
+
     const data = await res.json();
     const sol = data?.[COINGECKO_IDS.sol]?.usd;
     const btc = data?.[COINGECKO_IDS.btc]?.usd;

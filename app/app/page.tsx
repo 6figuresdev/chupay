@@ -15,6 +15,7 @@ export default function Dashboard() {
       <section className="hero">
         <h1>Your spending balance</h1>
         <p>Your SOL and Bitcoin-backed assets, valued together.</p>
+        <Link href="/app/checkout" className="btn orange">Shop with ChuPay</Link>
       </section>
       <BalanceCard />
     </main>

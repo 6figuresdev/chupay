@@ -82,3 +82,39 @@ body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--fo
 .fine { font-size:13px; color:#5A5C66; max-width:640px; margin:40px auto 0; }
 
 :root { --font-body: "Inter"; --font-head: "Space Grotesk"; }
+
+/* Checkout */
+.total.small { font-size:40px; margin:8px 0 20px; }
+.products { display:grid; gap:12px; }
+.product { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; background:var(--panel); border-radius:16px; padding:16px 18px; }
+.product b { display:block; }
+.product small { color:#B9BAC4; }
+.product-buy { display:flex; align-items:center; gap:16px; font-weight:600; }
+.mini { background:var(--paper); color:var(--ink); border:0; border-radius:999px; min-height:44px; padding:10px 20px; font:600 15px var(--font-body),sans-serif; cursor:pointer; }
+.mini.orange { background:var(--btc); }
+.mini.ghost { background:transparent; color:var(--paper); border:2px solid #4A4C57; }
+.mini:disabled { opacity:.5; cursor:not-allowed; }
+.banner { margin:20px 0 0; }
+.quote-card, .card + .card { margin-top:20px; }
+.right { text-align:right; }
+.right small { color:#B9BAC4; }
+.countdown { margin:16px 0 4px; font-weight:600; color:var(--btc); }
+.countdown.bad, .bad-t { color:#FF8F8F; }
+.btn-row { display:flex; flex-wrap:wrap; gap:12px; margin-top:12px; }
+.tx { color:var(--paper); }
+.back { display:inline-block; margin-top:4px; color:var(--ink); }
+
+/* Shop grid */
+.shop-title { font-family:var(--font-head),sans-serif; font-size:32px; letter-spacing:-.03em; margin:36px 0 16px; }
+.grid-products { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:16px; }
+.pcard { background:#fff; border-radius:20px; overflow:hidden; border:1px solid #E8E2D4; display:flex; flex-direction:column; }
+.pimg { position:relative; }
+.pimg img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
+.ptag { position:absolute; top:10px; left:10px; background:#fff; color:#3A25B8; font-size:12px; font-weight:600; padding:4px 10px; border-radius:999px; }
+.pbody { padding:14px 16px 16px; display:flex; flex-direction:column; gap:4px; flex:1; }
+.pbody b { font-size:17px; }
+.pbody small { color:var(--muted); font-size:14px; }
+.pbuy { margin-top:auto; padding-top:12px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.pprice { font-family:var(--font-head),sans-serif; font-weight:700; font-size:22px; }
+.pprice i { font-style:normal; font-family:var(--font-body),sans-serif; font-size:12px; color:#5B3DF5; margin-left:2px; }
+.mini.dark { background:var(--ink); color:var(--paper); }

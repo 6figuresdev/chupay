@@ -1,0 +1,27 @@
+:root { --paper:#F6F3EC; --ink:#14151A; --muted:#4A4C57; --sol:#8F78FF; --btc:#FF8A2B; --panel:#23252D; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--font-body),system-ui,sans-serif; line-height:1.5; }
+.page { max-width:720px; margin:0 auto; padding:24px 20px 64px; }
+.top { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.logo { display:flex; align-items:center; gap:12px; }
+.coins { position:relative; width:44px; height:28px; display:block; }
+.coins i { position:absolute; top:0; width:28px; height:28px; border-radius:50%; }
+.coins i:first-child { left:0; background:var(--btc); }
+.coins i:last-child { left:16px; background:#5B3DF5; opacity:.9; }
+.word { font-family:var(--font-head),sans-serif; font-weight:700; font-size:26px; letter-spacing:-.02em; }
+.hero h1 { font-family:var(--font-head),sans-serif; font-size:clamp(36px,7vw,56px); line-height:1.05; letter-spacing:-.035em; margin:48px 0 12px; }
+.hero p { color:var(--muted); font-size:18px; margin:0 0 32px; }
+.card { background:var(--ink); color:var(--paper); border-radius:28px; padding:32px; }
+.label { font-size:13px; letter-spacing:.06em; color:#B9BAC4; margin:0; }
+.total { font-family:var(--font-head),sans-serif; font-weight:700; font-size:56px; letter-spacing:-.03em; margin:8px 0 20px; }
+.empty { color:#B9BAC4; font-size:18px; margin:12px 0 0; }
+.bar { display:flex; height:14px; border-radius:999px; overflow:hidden; margin-bottom:12px; }
+.bar .sol { background:var(--sol); } .bar .btc { background:var(--btc); }
+.row { display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-top:1px solid #34363F; }
+.row small { color:#B9BAC4; margin-left:8px; }
+.dot { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:10px; }
+.dot.sol { background:var(--sol); } .dot.btc { background:var(--btc); }
+.note { font-size:12px; color:#B9BAC4; margin:16px 0 0; }
+.error { background:var(--panel); border-radius:12px; padding:12px 16px; color:#FFB38A; }
+.link { background:none; border:0; color:var(--paper); text-decoration:underline; cursor:pointer; font:inherit; min-height:44px; }
+.wallet-adapter-button { border-radius:999px !important; font-family:var(--font-body),sans-serif !important; }
